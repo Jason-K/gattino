@@ -1,4 +1,4 @@
 {
-    "model": "codellama",
-    "ollama_path": "/usr/local/bin/ollama"
+    "model": "qwen2.5-coder:7b",
+    "ollama_path": "/opt/homebrew/bin/ollama"
 }
