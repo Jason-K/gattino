@@ -1,22 +1,30 @@
+import os
+import shlex
 import subprocess
 import sys
 import threading
+from pathlib import Path
+
 import src.ui as ui
 
 
 def write_file(path: str, content: str) -> None:
     """Write content to a file at the specified path."""
-    with open(path, 'w') as file:
-        file.write(content + '\n')
+    with open(path, "w") as file:
+        file.write(content + "\n")
 
 
-def run_command(command: str, input: str = None) -> str:
+def run_command(command: str, input: str | None = None) -> str:
+    env = os.environ.copy()
+    env.setdefault("HOME", str(Path.home()))
+
     process = subprocess.Popen(
-        command.split(),
+        shlex.split(command),
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
-        text=True
+        text=True,
+        env=env,
     )
 
     # Start spinner in background thread
@@ -30,6 +38,6 @@ def run_command(command: str, input: str = None) -> str:
     spinner_thread.join()
 
     if stderr:
-        print(stderr, end='', file=sys.stderr)
+        print(stderr, end="", file=sys.stderr)
 
     return stdout
