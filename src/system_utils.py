@@ -29,6 +29,7 @@ def run_command(command: str, input: str | None = None) -> str:
 
     # Start spinner in background thread
     spinner_thread = threading.Thread(target=ui.show_spinner, args=(process,))
+    spinner_thread.daemon = True  # Daemon thread will be killed when program exits
     spinner_thread.start()
 
     # Send input and get output

@@ -16,10 +16,16 @@ class Spinner:
         return frame
 
     def show(self, process: subprocess.Popen) -> None:
-        while process.poll() is None:  # Run this thread only if the process is still running
-            print(f"\r{self.next_frame()}", end='', file=sys.stderr)
-            time.sleep(0.1)
-        print("\r", end='', file=sys.stderr)  # Clear the spinner
+        try:
+            while (
+                process.poll() is None
+            ):  # Run this thread only if the process is still running
+                print(f"\r{self.next_frame()}", end="", file=sys.stderr)
+                time.sleep(0.1)
+            print("\r", end="", file=sys.stderr)  # Clear the spinner
+        except (ValueError, OSError):
+            # Ignore errors if stderr is closed during shutdown
+            pass
 
 
 def print_intro() -> None:
